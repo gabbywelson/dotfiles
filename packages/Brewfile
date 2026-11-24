@@ -46,6 +46,14 @@ brew "jj"                           # Jujutsu, a friendlier Git-compatible VCS
 
 # --- Dev workflow ---------------------------------------------------------------------
 brew "uv"                           # Python packages, venvs and versions
+brew "ruff"                         # Python lint + format (replaces flake8/black/isort)
+brew "ty"                           # Python type checker + language server (Astral)
+brew "go"                           # Go; go.mod's toolchain line can pull a newer one (GOTOOLCHAIN=auto)
+brew "gopls"                        # Go language server
+brew "golangci-lint"                # Go lint meta-runner (v2 config format)
+brew "delve"                        # Go debugger (`dlv`)
+brew "gotestsum"                    # readable `go test` output, watch mode
+brew "govulncheck"                  # reachable-vuln scan for Go modules
 brew "just"                         # command runner
 brew "watchexec"                    # rerun on file changes
 brew "hyperfine"                    # benchmarking

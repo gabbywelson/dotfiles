@@ -16,3 +16,7 @@ unset dir
 
 # Debian's /etc/zsh/zshrc runs compinit; ours (in ~/.config/zsh) is cached and faster.
 skip_global_compinit=1
+
+# Go: Handshake's private modules (go-lib, ...) skip the public proxy and checksum DB
+# and are fetched with git, which authenticates through gh's credential helper.
+export GOPRIVATE='github.com/joinhandshake/*'
