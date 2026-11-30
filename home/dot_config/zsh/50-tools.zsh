@@ -57,3 +57,4 @@ fi
 [[ -s ~/.bun/_bun ]] && source ~/.bun/_bun
 [[ -r ~/.railway/env ]] && source ~/.railway/env
 _cached_eval entire completion zsh
+_cached_eval rex completion zsh   # Rex: Tab-complete sessions, blocks, actions

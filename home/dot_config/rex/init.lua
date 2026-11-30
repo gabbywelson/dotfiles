@@ -1,0 +1,23 @@
+-- Rex config: key bindings, key modes and custom actions.
+-- Managed by chezmoi (~/dotfiles/home/dot_config/rex/init.lua).
+--
+-- Rex doesn't watch this file. `chezmoi apply` (or `dot update`) reloads it when it
+-- changes; after editing by hand run `rex config check` then `rex config reload`.
+-- Appearance (themes, font, tabs) lives in Rex's Settings window, not here; see
+-- ~/dotfiles/home/.chezmoiscripts/run_onchange_after_rex-appearance.sh.tmpl.
+-- Docs: https://www.superlogical.com/rex/docs/customize/config
+--
+-- Keys: cmd ctrl alt shift joined with +, sequences with > ("ctrl+b>c"), modes as
+-- "mode/key". `rex keymap` shows what each key does; `rex -C <client> actions` lists
+-- the actions you can bind.
+--
+-- Examples:
+--   rex.bind("cmd+e", "pane.zoom")
+--   rex.bind("shift+cmd+d", "pane.split", { direction = "down" })
+--   rex.unbind("cmd+t", "client.tab.new")
+--
+--   -- A resize mode: cmd+r, then arrows, enter to leave.
+--   rex.mode("resize", { exclusive = true })
+--   rex.bind("cmd+r", "client.mode.enter", { name = "resize" })
+--   rex.bind("resize/left", "pane.resize", { direction = "left" })
+--   rex.bind("resize/enter", "client.mode.exit")

@@ -1,0 +1,17 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Rex keeps its appearance in macOS preferences, set from its Settings window, not in
+# init.lua. These are the choices made on the main Mac, so a new Mac starts the same.
+# Runs only when this file changes: after changing them in Rex, update the values here
+# (`defaults read com.superlogical.rex | grep Workspace`) so they don't get reverted.
+set -euo pipefail
+d() { defaults write com.superlogical.rex "$@"; }
+d Workspace.lightThemeID -string lavender-postcard
+d Workspace.darkThemeID -string merino-dark
+d Workspace.interfaceStyle -string blendTheme
+d Workspace.terminalFontName -string "Berkeley Mono"
+d Workspace.tabStyle -string horizontal
+d Workspace.sidebarPosition -string left
+d Workspace.inactivePaneFadeMode -string both
+d Workspace.tabIconTintMode -string off
+{{ end -}}

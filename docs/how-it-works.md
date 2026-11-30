@@ -205,3 +205,17 @@ shell clones and loads it.
 | A command is missing on a fresh machine | `dot packages`, then `dot doctor`. |
 | Shell feels slow | `dot doctor` shows startup time; delete `~/.cache/zsh` to rebuild caches. |
 | You want the old prompt back | Previous configs are in `~/archive/dotfiles-backup-2026-10-17` (MacBook) and in git history. |
+
+## Rex
+
+[Rex](https://www.superlogical.com/rex/docs) is the terminal and multiplexer. Its
+behavior is a file; its looks are app preferences:
+
+| What | Where | How it's kept |
+| --- | --- | --- |
+| Key bindings, modes, custom actions | `~/.config/rex/init.lua` | Tracked. Rex doesn't watch it; `chezmoi apply` reloads it when it changes (`rex config reload` by hand) |
+| Themes, font, tabs, sidebar | `com.superlogical.rex` preferences (Settings window) | `.chezmoiscripts/run_onchange_after_rex-appearance.sh.tmpl` writes them on a new Mac; update its values after changing them in Rex |
+| `rex` CLI | inside Rex.app on macOS, `~/.local/bin/rex` on Linux | macOS: `~/.local/bin/rex` links into the app, so scripts and agents outside Rex terminals can run it |
+| `xterm-rex` terminfo + ssh guard | `~/.terminfo`, `~/.config/rex/ssh_config` | Written by `rex terminfo setup` (once per machine); the `Include` it needs is at the top of the ssh config template |
+
+`dot doctor` checks the config and the terminfo entry.

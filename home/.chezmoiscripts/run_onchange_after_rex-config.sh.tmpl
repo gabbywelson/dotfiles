@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Rex doesn't watch init.lua: reload it when the config changes. Skipped when Rex or
+# its server isn't running here (the server reads the file when it next starts).
+# config: {{ include "dot_config/rex/init.lua" | sha256sum }}
+set -uo pipefail
+rex=$(command -v rex || echo "$HOME/.local/bin/rex")
+[ -x "$rex" ] || exit 0
+"$rex" config check >/dev/null || { echo "rex: init.lua has errors (rex config check)" >&2; exit 0; }
+"$rex" --autostart=false config reload >/dev/null 2>&1 || true

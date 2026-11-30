@@ -71,6 +71,18 @@ else
   fi
 fi
 
+section "Rex"
+if command -v rex >/dev/null 2>&1; then
+  if rex config check >/dev/null 2>&1; then ok "rex config" "$(rex config check 2>/dev/null | awk '/^bindings:/ {print $2 " bindings"}')"
+  else bad "rex config" "init.lua has errors (rex config check)"; fi
+  case "$(rex terminfo status 2>/dev/null | awk '/^entry:/ {$1=""; print}')" in
+    *"not installed"*) meh "rex terminfo" "xterm-rex not installed (rex terminfo setup)" ;;
+    *) ok "rex terminfo" "xterm-rex installed" ;;
+  esac
+else
+  meh rex "not on PATH (install Rex; on macOS chezmoi links ~/.local/bin/rex into Rex.app)"
+fi
+
 section "Dotfiles"
 drift=$(chezmoi status 2>/dev/null || true)
 if [ -z "$drift" ]; then
