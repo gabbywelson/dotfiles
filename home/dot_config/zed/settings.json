@@ -1,0 +1,87 @@
+// Zed settings. Managed by chezmoi (~/dotfiles/home/dot_config/zed/settings.json).
+// Zed rewrites this file when you change a setting in its UI; `dot save` copies
+// those edits back into the repo. `zed: open default settings` lists every key.
+{
+  // --- Look: Catppuccin Latte/Mocha with the macOS appearance, like Ghostty --------
+  "theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "auto_install_extensions": {
+    "catppuccin": true,
+    "catppuccin-icons": true
+  },
+  "buffer_font_family": "Berkeley Mono",
+  "buffer_font_fallbacks": ["JetBrainsMono Nerd Font"],
+  "buffer_font_size": 14.0,
+  "ui_font_size": 16,
+  "terminal": {
+    // Starship's prompt glyphs need a Nerd Font.
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 14
+  },
+
+  // --- Layout ---------------------------------------------------------------------
+  "project_panel": { "dock": "left" },
+  "outline_panel": { "dock": "left" },
+  "collaboration_panel": { "dock": "left" },
+  "git_panel": { "dock": "left" },
+  "agent": { "dock": "right" },
+  "diff_view_style": "unified",
+  "cli_default_open_behavior": "new_window",
+  "session": { "trust_all_worktrees": true },
+
+  // --- Quiet: no AI, no telemetry -------------------------------------------------
+  "disable_ai": true,
+  "telemetry": { "diagnostics": false, "metrics": false },
+
+  // Inferred types inline; parameter names stay off (noisy). Toggle: `editor: toggle inlay hints`.
+  "inlay_hints": {
+    "enabled": true,
+    "show_parameter_hints": false
+  },
+
+  // --- Languages ------------------------------------------------------------------
+  // Format on save only where the whole ecosystem agrees on one formatter (Go). Most
+  // of hai-nebula isn't ruff-formatted and starport's web app uses oxfmt, not
+  // Prettier, so saving there would rewrite whole files. `editor: format` still works.
+  "languages": {
+    "Python": {
+      // Astral's ty for types and navigation, ruff for lint and format.
+      // If ty (still 0.0.x) gets in the way, swap "ty" for "basedpyright".
+      "language_servers": ["ty", "ruff", "!basedpyright", "!pyright", "!pylsp", "!pyrefly", "..."],
+      "formatter": { "language_server": { "name": "ruff" } },
+      "code_actions_on_format": { "source.organizeImports.ruff": true },
+      "format_on_save": "off"
+    },
+    "Go": {
+      "format_on_save": "on"
+    },
+    "TypeScript": { "format_on_save": "off" },
+    "TSX": { "format_on_save": "off" },
+    "JavaScript": { "format_on_save": "off" },
+    "CSS": { "format_on_save": "off" },
+    "JSON": { "format_on_save": "off" },
+    "Markdown": { "soft_wrap": "editor_width" }
+  },
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "rangeVariableTypes": true
+        },
+        "staticcheck": true
+      }
+    }
+  }
+}

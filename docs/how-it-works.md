@@ -8,7 +8,7 @@ dark mode, and recipes for common changes.
 - [What happens when you open a terminal](#what-happens-when-you-open-a-terminal)
 - [Theming](#theming)
 - [Linux servers](#linux-servers)
-- [Settings that apps write: T3 Code, atuin](#settings-that-apps-write-t3-code-atuin)
+- [Settings that apps write: T3 Code, Zed, atuin](#settings-that-apps-write-t3-code-zed-atuin)
 - [Recipes](#recipes)
 - [Troubleshooting](#troubleshooting)
 
@@ -132,7 +132,7 @@ On Linux there's no macOS appearance to read, so `catppuccin-flavor` says `mocha
 - **Bash fallback**: `~/.bashrc` and `~/.config/bash/` keep bash pleasant for the times
   something drops you into it.
 
-## Settings that apps write: T3 Code, atuin
+## Settings that apps write: T3 Code, Zed, atuin
 
 Most files here are only ever edited in the repo. A few belong to apps that rewrite
 them when you change a setting in their UI:
@@ -140,6 +140,7 @@ them when you change a setting in their UI:
 | App | Files in the repo | Not in the repo (and why) |
 | --- | --- | --- |
 | [T3 Code](https://t3.codes) | `~/.t3/userdata/settings.json` (providers, favorite and default models, worktree cleanup), `client-settings.json` (fonts, notifications, diff and sidebar preferences), `keybindings.json` (+ its `keybindings-migrations` marker) | `clerk-tokens.json` and `secrets/` (sign-in), `connection-catalog.json` (encrypted remote connections), `desktop-settings.json` (window position), `state*.sqlite`, `logs/`, `usage-*` caches, `worktrees/`; Electron's own data in `~/Library/Application Support/t3code*` |
+| [Zed](https://zed.dev) | `~/.config/zed/settings.json` (theme, fonts, language servers, format-on-save) | `~/.config/zed/prompts/` and `themes/`, extensions and caches in `~/Library/Application Support/Zed` |
 | [atuin](https://atuin.sh) | `~/.config/atuin/config.toml` (a template) | `~/.local/share/atuin`: history, your sync login, the encryption key |
 
 After changing something in T3 Code, `dot status` lists the file as drift. Then:

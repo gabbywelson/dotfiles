@@ -8,8 +8,9 @@
 .config/systemd/
 .config/mise/conf.d
 {{ else }}
-# macOS-only: GUI terminal config, T3 Code settings.
+# macOS-only: GUI terminal and editor config, T3 Code settings.
 .config/ghostty/
+.config/zed/
 .t3/
 {{- /* Only hosts with the Orrery vault cloned get the sync timer. */}}
 {{- if not (stat (joinPath .chezmoi.homeDir "vaults/orrery")) }}

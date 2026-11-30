@@ -118,7 +118,7 @@ The [cheat sheet](docs/cheatsheet.md) lists every key binding, alias and helper.
 | Packages | [Brewfile](packages/Brewfile) | Brewfile, minus personal apps | [apt basics](packages/debian.txt) + [mise toolbox](home/dot_config/mise/conf.d/dotfiles.toml) |
 | Git identity | personal | whatever email you enter | asked |
 | SSH | 1Password agent, homelab hosts | only `~/.ssh/config.d/*` | GitHub key |
-| Apps | Ghostty, T3 Code (with its settings) | Ghostty, T3 Code (with its settings) | — |
+| Apps | Ghostty, Zed, T3 Code (with their settings) | Ghostty, Zed, T3 Code (with their settings) | — |
 | atuin AI | on | off (no work context sent to a third party; flip `[ai]` in the atuin config if allowed) | on |
 | Extras | Orrery vault helper | — | Orrery sync timer (if the vault is cloned) |
 
@@ -148,6 +148,7 @@ dotfiles/
     ├── dot_config/
     │   ├── zsh/               shell modules: options, completion, plugins, tools, prompt, aliases
     │   ├── ghostty/config     terminal
+    │   ├── zed/settings.json  editor: theme, fonts, language servers
     │   ├── starship.toml      prompt
     │   ├── mise/conf.d/       Linux toolbox
     │   └── …                  atuin, bat, git, jj, lazygit, yazi
