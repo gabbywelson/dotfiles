@@ -22,3 +22,8 @@ if [ -n "${BASH_VERSION:-}" ] && [ -r "$HOME/.bashrc" ]; then
   . "$HOME/.bashrc"
 fi
 {{- end }}
+{{/* Aikido endpoint protection (work Macs) appends these cert exports to the shell files it
+   finds. Rendering them verbatim, only where Aikido is installed, keeps it from re-appending
+   and keeps them off every other machine. */ -}}
+{{ if stat "/Library/Application Support/AikidoSecurity/EndpointProtection/run" -}}
+{{ template "aikido-cert-env" . }}{{ end -}}

@@ -18,3 +18,8 @@ export ORRERY_VAULT="{{ if eq .chezmoi.os "darwin" }}$HOME/Documents/Notes/Orrer
 # Added by OrbStack: command-line tools and integration
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 {{- end }}
+{{/* Aikido endpoint protection (work Macs) appends these cert exports to the shell files it
+   finds. Rendering them verbatim, only where Aikido is installed, keeps it from re-appending
+   and keeps them off every other machine. */ -}}
+{{ if stat "/Library/Application Support/AikidoSecurity/EndpointProtection/run" -}}
+{{ template "aikido-cert-env" . }}{{ end -}}

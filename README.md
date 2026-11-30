@@ -154,7 +154,7 @@ dotfiles/
     │   ├── mise/conf.d/       Linux toolbox
     │   └── …                  atuin, bat, git, jj, lazygit, yazi
     ├── dot_gitconfig.tmpl     → ~/.gitconfig
-    ├── dot_t3/userdata/       T3 Code settings, favorites, key bindings (macOS)
+    ├── dot_t3/private_userdata/ T3 Code settings, favorites, key bindings (macOS)
     └── dot_local/bin/         dot, dev-doctor, orrery
 ```
 
